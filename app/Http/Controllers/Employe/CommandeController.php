@@ -8,7 +8,6 @@ use App\Models\Pressing;
 use App\Models\Tarif;
 use App\Services\ChangerStatutCommande;
 use App\Services\EnregistrerCommande;
-use App\Services\EnregistrerPhoto;
 use App\Services\EnregistrerRestitution;
 use App\Services\RechercherClient;
 use Illuminate\Http\Request;
@@ -48,7 +47,7 @@ class CommandeController extends Controller
     public function show(Request $request, int $commande): View
     {
         $commande = Commande::query()
-            ->with(['client.utilisateur', 'articles.photos', 'historiques', 'facture'])
+            ->with(['client.utilisateur', 'articles', 'historiques', 'facture'])
             ->where('idPressing', $this->pressingActif($request))
             ->whereKey($commande)
             ->firstOrFail();
@@ -222,29 +221,14 @@ class CommandeController extends Controller
         return view('employe.commandes.restitution', compact('commande'));
     }
 
-    public function storeRestitution(Request $request, int $commande, EnregistrerRestitution $enregistrerRestitution, EnregistrerPhoto $enregistrerPhoto): RedirectResponse
+    public function storeRestitution(Request $request, int $commande, EnregistrerRestitution $enregistrerRestitution): RedirectResponse
     {
         $commande = $this->commandeDuPressing($request, $commande);
         $validated = $request->validate([
             'quantitesPresentees' => ['sometimes', 'array'],
             'quantitesPresentees.*' => ['integer', 'min:0'],
             'observation' => ['nullable', 'string'],
-            'photos' => ['sometimes', 'array'],
-            'photos.*' => ['nullable', 'file', 'max:5120'],
         ]);
-
-        foreach ($validated['photos'] ?? [] as $idArticle => $fichier) {
-            if ($fichier === null) {
-                continue;
-            }
-            try {
-                $enregistrerPhoto->valider($fichier);
-            } catch (RuntimeException $exception) {
-                return redirect()->route('employe.commandes.restitution.create', $commande->idCommande)
-                    ->withErrors(['photos.'.$idArticle => $exception->getMessage()])
-                    ->withInput();
-            }
-        }
 
         try {
             $resultat = $enregistrerRestitution->executer(
@@ -252,7 +236,6 @@ class CommandeController extends Controller
                 $request->user()->employe->idEmploye,
                 $validated['quantitesPresentees'] ?? [],
                 $validated['observation'] ?? null,
-                $validated['photos'] ?? [],
             );
         } catch (RuntimeException $exception) {
             return redirect()->route('employe.commandes.show', $commande->idCommande)

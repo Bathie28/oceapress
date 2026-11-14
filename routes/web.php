@@ -10,7 +10,6 @@ use App\Http\Controllers\Client\CommandeController as ClientCommandeController;
 use App\Http\Controllers\Client\FactureController as ClientFactureController;
 use App\Http\Controllers\Client\MotDePasseController;
 use App\Http\Controllers\Client\NotificationController;
-use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\WaveWebhookController;
 use App\Http\Controllers\Admin\TarifController as AdminTarifController;
 
@@ -30,7 +29,6 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'deconnecter'])->name('logout');
 Route::post('/webhooks/wave', WaveWebhookController::class)->name('webhooks.wave');
-Route::get('/photos/{photo}', [PhotoController::class, 'show'])->middleware('auth')->whereNumber('photo')->name('photos.show');
 
 Route::middleware('role:client')->prefix('client')->name('client.')->group(function () {
     Route::get('/mot-de-passe', [MotDePasseController::class, 'edit'])->name('mot-de-passe.edit');
