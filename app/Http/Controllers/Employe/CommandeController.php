@@ -259,12 +259,25 @@ class CommandeController extends Controller
                 ->withErrors(['restitution' => $exception->getMessage()]);
         }
 
-        $message = $resultat['restitution'] !== null
-            ? 'Restitution conforme enregistrée.'
-            : 'Restitution partielle : '.$resultat['anomalies'].' anomalie'.($resultat['anomalies'] === 1 ? '' : 's').' créée'.($resultat['anomalies'] === 1 ? '' : 's').'.';
+        if ($resultat['restitution'] === null) {
+            return redirect()->route('employe.commandes.restitution.create', $commande->idCommande)
+                ->withErrors(['restitution' => $this->messageRestitutionRefusee($resultat['manquants'])])
+                ->withInput();
+        }
 
         return redirect()->route('employe.commandes.show', $commande->idCommande)
-            ->with('restitution_resultat', $message);
+            ->with('restitution_resultat', 'Restitution conforme enregistrée.');
+    }
+
+    /** @param list<array{type: string, presentee: int, enregistree: int, manque: int}> $manquants */
+    private function messageRestitutionRefusee(array $manquants): string
+    {
+        $details = array_map(
+            fn (array $ligne): string => $ligne['type'].' : '.$ligne['manque'].' manquant'.($ligne['manque'] > 1 ? 's' : '').' sur '.$ligne['enregistree'],
+            $manquants,
+        );
+
+        return 'Restitution refusée, des articles manquent : '.implode(' ; ', $details).'. La commande reste prête.';
     }
 
     private function commandeDuPressing(Request $request, int $idCommande): Commande

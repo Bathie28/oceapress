@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\Anomalie;
 use App\Models\Article;
 use App\Models\Commande;
 use App\Models\Restitution;
@@ -62,20 +61,19 @@ class EnregistrerRestitution
                     throw new RuntimeException('La quantité présentée ne peut pas être supérieure à la quantité enregistrée');
                 }
                 if ($presentee < (int) $article->quantite) {
-                    $manquants[] = [$article, (int) $article->quantite - $presentee];
+                    $manquants[] = [
+                        'type' => (string) $article->typeArticle,
+                        'presentee' => $presentee,
+                        'enregistree' => (int) $article->quantite,
+                        'manque' => (int) $article->quantite - $presentee,
+                    ];
                 }
             }
 
+            // Un écart de quantités refuse la restitution : rien n'est enregistré
+            // et la commande reste prête.
             if ($manquants !== []) {
-                foreach ($manquants as [$article, $manque]) {
-                    Anomalie::create([
-                        'type' => 'article manquant',
-                        'description' => "Manque {$manque} sur {$article->quantite}",
-                        'idArticle' => $article->idArticle,
-                        'dateSignalement' => now(),
-                    ]);
-                }
-                return ['restitution' => null, 'anomalies' => count($manquants)];
+                return ['restitution' => null, 'manquants' => $manquants];
             }
 
             $restitution = Restitution::create([
@@ -99,7 +97,7 @@ class EnregistrerRestitution
                 'Restitution conforme',
             );
 
-            return ['restitution' => $restitution, 'anomalies' => 0];
+            return ['restitution' => $restitution, 'manquants' => []];
             });
         } catch (Throwable $exception) {
             if ($cheminsEcrits !== []) {
