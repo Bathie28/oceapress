@@ -24,3 +24,13 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /.claude
+
+# Environnement de captures d'écran (mémoire)
+.env.captures
+database/captures.sqlite
+captures-outils/
+
+# Captures et documents du mémoire (hors dépôt)
+/docs/captures/
+/docs/captures-avant-logo/
+/docs/captures.zip
