@@ -3,7 +3,7 @@
 @section('title', 'Tableau de bord — OceaPress')
 
 @section('content')
-<div class="mx-auto max-w-7xl space-y-6 text-[#111827]">
+<div class="mx-auto max-w-7xl min-w-0 space-y-6 text-[#111827]">
     <a href="{{ route('employe.accueil') }}" class="inline-flex items-center gap-2 text-[#2563EB] hover:underline">
         <span aria-hidden="true">←</span>
         <span>Retour à l’accueil employé</span>
@@ -24,14 +24,14 @@
     @endphp
 
     <section aria-label="Indicateurs du tableau de bord">
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul class="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($indicateurs as $statut => $libelle)
                 @php
                     $nombre = $statut === 'NON_RECUPEREES' ? $nombreNonRecuperees : ($compteurs[$statut] ?? 0);
                     $statutBadge = $statut === 'NON_RECUPEREES' ? 'PRETE' : $statut;
                 @endphp
-                <li>
-                    <x-card class="h-full p-5" :data-statut="$statut" :data-count="$nombre">
+                <li class="min-w-0">
+                    <x-card class="h-full min-w-0 overflow-hidden p-5" :data-statut="$statut" :data-count="$nombre">
                         <strong class="block text-3xl font-bold">{{ $nombre }}</strong>
                         <span class="mt-2 block text-sm text-slate-600">{{ $libelle }}</span>
                         <span class="mt-3 block"><x-status-badge :status="$statutBadge" /></span>

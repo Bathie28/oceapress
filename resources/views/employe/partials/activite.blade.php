@@ -1,8 +1,8 @@
 @php
     $maximumJour = max(1, $commandesParJour->max('total'));
 @endphp
-<div class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
-    <x-section-card title="Commandes enregistrées sur 7 jours" id="graphique-titre">
+<div class="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+    <x-section-card title="Commandes enregistrées sur 7 jours" id="graphique-titre" class="min-w-0 overflow-hidden">
         <div class="overflow-x-auto">
             <svg viewBox="0 0 700 260" class="h-auto min-w-[520px] w-full" role="img" aria-label="Nombre de commandes enregistrées par jour sur les sept derniers jours">
                 <line x1="48" y1="220" x2="670" y2="220" stroke="#E5E7EB" stroke-width="2" />
@@ -22,8 +22,8 @@
         </div>
     </x-section-card>
 
-    <aside class="space-y-6" aria-label="Actions du tableau de bord">
-        <x-section-card title="Commandes prêtes à relancer" id="commandes-a-relancer-titre">
+    <aside class="min-w-0 space-y-6" aria-label="Actions du tableau de bord">
+        <x-section-card title="Commandes prêtes à relancer" id="commandes-a-relancer-titre" class="min-w-0 overflow-hidden">
             <ul class="space-y-3">
                 @forelse ($commandesNonRecuperees as $commande)
                     <li class="rounded-lg border border-slate-200 p-3">
@@ -41,7 +41,7 @@
             </ul>
         </x-section-card>
 
-        <x-section-card title="Commandes prêtes à restituer aujourd’hui" id="restitution-aujourdhui-titre" class="border-l-4 border-[#2563EB]">
+        <x-section-card title="Commandes prêtes à restituer aujourd’hui" id="restitution-aujourdhui-titre" class="min-w-0 overflow-hidden border-l-4 border-[#2563EB]">
             <ul class="space-y-3">
                 @forelse ($commandesRestitutionAujourdhui as $commande)
                     <li class="rounded-lg border border-slate-200 p-3">

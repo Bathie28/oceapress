@@ -112,6 +112,23 @@ class DesignEspacesConnectesTest extends TestCase
         $this->assertStringContainsString('Commandes prêtes à relancer', $html);
     }
 
+    public function test_les_graphiques_et_tableaux_employe_defilent_dans_leur_conteneur(): void
+    {
+        $employe = $this->creerEmploye();
+
+        $tableauDeBord = $this->actingAs($employe->utilisateur)
+            ->get(route('employe.accueil'))
+            ->assertOk()
+            ->getContent();
+        $this->assertMatchesRegularExpression('/<div class="overflow-x-auto">\s*<svg[^>]*aria-label="Nombre de commandes enregistrées/u', $tableauDeBord);
+
+        $commandes = $this->actingAs($employe->utilisateur)
+            ->get(route('employe.commandes.index'))
+            ->assertOk()
+            ->getContent();
+        $this->assertMatchesRegularExpression('/<div class="overflow-x-auto">\s*<table class="min-w-\[700px\] w-full text-left">/u', $commandes);
+    }
+
     public function test_accueil_client_affiche_les_compteurs_issus_de_la_base(): void
     {
         $client = $this->creerClient();
