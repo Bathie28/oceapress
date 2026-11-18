@@ -27,6 +27,19 @@ class ChangerStatutCommande
         Commande::STATUT_ANNULEE => [],
     ];
 
+    /**
+     * Statuts que l'employé peut choisir lui-même dans « Changer le statut ».
+     * « Récupérée » en est exclu : on ne l'atteint qu'en enregistrant une
+     * restitution conforme (EnregistrerRestitution), qui contrôle les quantités.
+     */
+    public static function transitionsManuelles(string $statut): array
+    {
+        return array_values(array_filter(
+            self::TRANSITIONS_AUTORISEES[$statut] ?? [],
+            fn (string $cible): bool => $cible !== Commande::STATUT_RECUPEREE,
+        ));
+    }
+
     public function executer(
         int $idCommande,
         string $nouveauStatut,

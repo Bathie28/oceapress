@@ -198,6 +198,11 @@ class CommandeController extends Controller
             'commentaire' => ['nullable', 'string'],
         ]);
 
+        if ($validated['nouveauStatut'] === Commande::STATUT_RECUPEREE) {
+            return redirect()->route('employe.commandes.show', $commande->idCommande)
+                ->withErrors(['statut' => 'Une commande ne passe à « Récupérée » qu\'en enregistrant sa restitution.']);
+        }
+
         try {
             $changerStatutCommande->executer(
                 $commande->idCommande,
