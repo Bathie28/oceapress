@@ -394,6 +394,26 @@ class EspaceEmployeActionsTest extends TestCase
         $this->assertSame($before, HistoriqueCommande::where('idCommande', $commande->idCommande)->count());
     }
 
+    public function test_commande_prete_ne_peut_pas_passer_a_recuperee_sans_restitution(): void
+    {
+        $employe = $this->connecterEmploye();
+        $commande = $this->creerCommande(null, $employe->pressing, Commande::STATUT_PRETE);
+        $before = HistoriqueCommande::where('idCommande', $commande->idCommande)->count();
+
+        $this->get('/employe/commandes/'.$commande->idCommande)
+            ->assertOk()
+            ->assertDontSee('value="RECUPEREE"', false)
+            ->assertSee('Enregistrer une restitution');
+
+        $this->post('/employe/commandes/'.$commande->idCommande.'/statut', [
+            'nouveauStatut' => Commande::STATUT_RECUPEREE,
+        ])->assertRedirect('/employe/commandes/'.$commande->idCommande)
+            ->assertSessionHasErrors('statut');
+
+        $this->assertSame(Commande::STATUT_PRETE, $commande->fresh()->statut);
+        $this->assertSame($before, HistoriqueCommande::where('idCommande', $commande->idCommande)->count());
+    }
+
     public function test_changement_statut_hors_pressing_est_404_sans_historique(): void
     {
         $this->connecterEmploye();

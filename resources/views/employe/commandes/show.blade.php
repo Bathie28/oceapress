@@ -72,7 +72,7 @@
             <div class="rounded-lg bg-red-50 p-4 text-red-700" role="alert">{{ $errors->first('statut') }}</div>
         @endif
 
-        @php($statutsAccessibles = \App\Services\ChangerStatutCommande::TRANSITIONS_AUTORISEES[$commande->statut] ?? [])
+        @php($statutsAccessibles = \App\Services\ChangerStatutCommande::transitionsManuelles($commande->statut))
         @if ($statutsAccessibles !== [])
             <section class="rounded-xl bg-white p-6 mb-6 shadow">
                 <h2 class="mb-4 text-xl font-semibold">Changer le statut</h2>
