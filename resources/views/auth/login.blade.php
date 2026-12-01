@@ -6,7 +6,7 @@
 <div class="op-login">
     <x-card class="op-login-card">
         <div class="mb-6 text-center">
-            <span class="op-monogram mx-auto mb-4" aria-hidden="true">OP</span>
+            <span class="op-monogram mx-auto mb-4" aria-hidden="true"><x-logo width="28" height="28" /></span>
             <h1 class="text-2xl font-bold">Connexion à OceaPress</h1>
         </div>
 

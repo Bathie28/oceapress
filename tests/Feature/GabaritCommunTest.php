@@ -40,7 +40,7 @@ class GabaritCommunTest extends TestCase
 
         $this->actingAs($employe->utilisateur)->get('/employe')->assertOk()
             ->assertSee('data-layout="connecte"', false)
-            ->assertSee('OP')
+            ->assertSee('viewBox="0 0 256 256"', false) // symbole du logo (composant x-logo)
             ->assertSee('OceaPress')
             ->assertSee('href="'.route('employe.commandes.index').'"', false)
             ->assertSee('href="'.route('employe.commandes.create').'"', false)

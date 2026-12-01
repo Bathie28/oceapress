@@ -1,0 +1,2 @@
+{{-- Symbole OceaPress (l'onde). Prend la couleur du texte (currentColor). --}}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" {{ $attributes->merge(['width' => 28, 'height' => 28]) }}><path fill-rule="evenodd" d="M128,24A104,104 0 1,0 128,232A104,104 0 1,0 128,24Z M60.4,146A70,70 0 1,1 195.6,146C172,124 151,124 128,146C105,168 84,168 60.4,146Z"/></svg>

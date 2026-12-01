@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'OceaPress')</title>
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -68,7 +71,7 @@
     <header class="op-header">
         <div class="op-header-inner">
             <a class="op-brand" href="@auth @if (auth()->user()->client){{ route('client.accueil') }}@elseif (auth()->user()->employe){{ route('employe.accueil') }}@elseif (auth()->user()->administrateur){{ route('admin.accueil') }}@else{{ route('login') }}@endif @else{{ route('login') }}@endauth">
-                <span class="op-monogram" aria-hidden="true">OP</span><span>OceaPress</span>
+                <span class="op-monogram" aria-hidden="true"><x-logo width="28" height="28" /></span><span>OceaPress</span>
             </a>
             @auth
                 @php($utilisateurCourant = auth()->user())

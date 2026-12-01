@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'OceaPress')</title>
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -90,7 +93,7 @@
     <aside id="sidebar-connecte" class="fixed inset-y-0 left-0 z-50 hidden w-72 flex-col bg-op-sidebar px-4 py-6 text-op-sidebar-text shadow-xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-72 lg:flex-none lg:shadow-none" aria-label="Navigation latérale">
         <div class="flex items-center justify-between px-2">
             <a href="{{ $accueilRole }}" class="flex items-center gap-3 font-bold text-white">
-                <span class="grid h-10 w-10 place-items-center rounded-xl bg-[#2563EB] text-sm font-extrabold text-white" aria-hidden="true">OP</span>
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-[#2563EB] text-sm font-extrabold text-white" aria-hidden="true"><x-logo width="26" height="26" /></span>
                 <span class="text-lg text-white">OceaPress</span>
             </a>
             <button id="fermer-menu-connecte" type="button" class="rounded-lg p-2 text-white lg:hidden" aria-label="Fermer le menu">✕</button>
