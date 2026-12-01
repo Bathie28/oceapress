@@ -49,6 +49,7 @@ class AdminTarifsTest extends TestCase
 
         foreach ($boutonsModifierPrix[0] as $bouton) {
             $this->assertStringContainsString('op-button-secondary', $bouton);
+            $this->assertStringContainsString('type="submit"', $bouton);
             $this->assertStringNotContainsString('w-full', $bouton);
             $this->assertStringNotContainsString('block', $bouton);
         }
