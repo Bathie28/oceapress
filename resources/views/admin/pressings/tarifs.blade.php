@@ -20,9 +20,9 @@
         @php($tarifsAffiches = $pressing->tarifsAffiches())
         @php($groupesPiece = $tarifsAffiches->where('unite', 'PIECE')->groupBy('formule'))
         @forelse ($groupesPiece as $formule => $tarifs)
-            <h3>{{ $formule }}</h3><table class="w-full divide-y"><thead><tr><th>Type d’article</th><th>Prix (F CFA)</th><th>Action</th></tr></thead><tbody>
-            @foreach ($tarifs as $tarif)<tr><td>{{ $tarif->typeArticle }}</td><td>{{ number_format((float) $tarif->prix, 0, '.', ' ') }}</td><td>
-                <form method="POST" action="{{ route('admin.tarifs.update', $tarif->idTarif) }}" class="grid gap-4 sm:grid-cols-2">@csrf<input type="hidden" name="idPressing" value="{{ $pressing->idPressing }}"><div class="mb-4"><x-form-label for="prix-{{ $tarif->idTarif }}">Nouveau prix</x-form-label><x-form-input id="prix-{{ $tarif->idTarif }}" name="prix" type="number" min="0" step="1" value="{{ $tarif->prix }}" required /></div><x-secondary-button type="submit" class="mt-2 w-fit self-center !px-4 !py-2 !text-sm">Modifier le prix</x-secondary-button></form>
+            <h3 class="mt-4 font-semibold">{{ $formule }}</h3><table class="w-full text-left sm:[&_td]:px-3 sm:[&_td]:py-3 [&_th]:px-3 [&_th]:py-2"><thead class="hidden border-b border-op-line sm:table-header-group"><tr><th>Type d’article</th><th>Prix (F CFA)</th><th>Action</th></tr></thead><tbody class="block divide-y divide-op-line sm:table-row-group">
+            @foreach ($tarifs as $tarif)<tr class="grid grid-cols-2 gap-x-3 gap-y-2 py-3 sm:table-row sm:py-0"><td class="font-medium">{{ $tarif->typeArticle }}</td><td class="justify-self-end sm:justify-self-auto">{{ number_format((float) $tarif->prix, 0, '.', ' ') }}</td><td class="col-span-2 sm:col-span-1">
+                <form method="POST" action="{{ route('admin.tarifs.update', $tarif->idTarif) }}" class="flex flex-wrap items-end gap-3">@csrf<input type="hidden" name="idPressing" value="{{ $pressing->idPressing }}"><div class="min-w-[8rem] flex-1"><x-form-label for="prix-{{ $tarif->idTarif }}">Nouveau prix</x-form-label><x-form-input id="prix-{{ $tarif->idTarif }}" name="prix" type="number" min="0" step="1" value="{{ $tarif->prix }}" required /></div><x-secondary-button type="submit" class="w-fit !px-4 !py-2 !text-sm">Modifier le prix</x-secondary-button></form>
             </td></tr>@endforeach
             </tbody></table>
         @empty<p>Aucun tarif pièce enregistré.</p>@endforelse
@@ -31,9 +31,9 @@
     <section class="op-card space-y-4 p-6 mb-6"><h2 class="mb-4">Grille tarifaire KG</h2>
         @php($groupesKg = $tarifsAffiches->where('unite', 'KG')->groupBy('formule'))
         @forelse ($groupesKg as $formule => $tarifs)
-            <h3>{{ $formule }}</h3><table class="w-full divide-y"><thead><tr><th>Tarif</th><th>Prix (F CFA / kg)</th><th>Action</th></tr></thead><tbody>
-            @foreach ($tarifs as $tarif)<tr><td>Au kilo</td><td>{{ number_format((float) $tarif->prix, 0, '.', ' ') }}</td><td>
-                <form method="POST" action="{{ route('admin.tarifs.update', $tarif->idTarif) }}" class="grid gap-4 sm:grid-cols-2">@csrf<input type="hidden" name="idPressing" value="{{ $pressing->idPressing }}"><div class="mb-4"><x-form-label for="prix-{{ $tarif->idTarif }}">Nouveau prix</x-form-label><x-form-input id="prix-{{ $tarif->idTarif }}" name="prix" type="number" min="0" step="1" value="{{ $tarif->prix }}" required /></div><x-secondary-button type="submit" class="mt-2 w-fit self-center !px-4 !py-2 !text-sm">Modifier le prix</x-secondary-button></form>
+            <h3 class="mt-4 font-semibold">{{ $formule }}</h3><table class="w-full text-left sm:[&_td]:px-3 sm:[&_td]:py-3 [&_th]:px-3 [&_th]:py-2"><thead class="hidden border-b border-op-line sm:table-header-group"><tr><th>Tarif</th><th>Prix (F CFA / kg)</th><th>Action</th></tr></thead><tbody class="block divide-y divide-op-line sm:table-row-group">
+            @foreach ($tarifs as $tarif)<tr class="grid grid-cols-2 gap-x-3 gap-y-2 py-3 sm:table-row sm:py-0"><td class="font-medium">Au kilo</td><td class="justify-self-end sm:justify-self-auto">{{ number_format((float) $tarif->prix, 0, '.', ' ') }}</td><td class="col-span-2 sm:col-span-1">
+                <form method="POST" action="{{ route('admin.tarifs.update', $tarif->idTarif) }}" class="flex flex-wrap items-end gap-3">@csrf<input type="hidden" name="idPressing" value="{{ $pressing->idPressing }}"><div class="min-w-[8rem] flex-1"><x-form-label for="prix-{{ $tarif->idTarif }}">Nouveau prix</x-form-label><x-form-input id="prix-{{ $tarif->idTarif }}" name="prix" type="number" min="0" step="1" value="{{ $tarif->prix }}" required /></div><x-secondary-button type="submit" class="w-fit !px-4 !py-2 !text-sm">Modifier le prix</x-secondary-button></form>
             </td></tr>@endforeach
             </tbody></table>
         @empty<p>Aucun tarif au kilo enregistré.</p>@endforelse
