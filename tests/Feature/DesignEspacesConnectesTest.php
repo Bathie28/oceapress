@@ -126,7 +126,9 @@ class DesignEspacesConnectesTest extends TestCase
             ->get(route('employe.commandes.index'))
             ->assertOk()
             ->getContent();
-        $this->assertMatchesRegularExpression('/<div class="overflow-x-auto">\s*<table class="min-w-\[700px\] w-full text-left">/u', $commandes);
+        // Sur téléphone les lignes deviennent des cartes ; à partir de sm le tableau défile dans son conteneur.
+        $this->assertMatchesRegularExpression('/<div class="sm:overflow-x-auto">\s*<table class="w-full text-left sm:min-w-\[700px\]">/u', $commandes);
+        $this->assertStringContainsString('<thead class="hidden bg-slate-50 text-sm text-slate-600 sm:table-header-group">', $commandes);
     }
 
     public function test_accueil_client_affiche_les_compteurs_issus_de_la_base(): void

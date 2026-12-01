@@ -94,18 +94,19 @@
         <div class="flex items-center justify-between gap-4">
             <h2>Employés</h2>
         </div>
-        <div class="overflow-x-auto">
-            <table class="w-full divide-y [&_td]:py-2 [&_th]:py-2">
-                <thead><tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th>Fonction</th><th>Statut</th><th>Action</th></tr></thead>
-                <tbody>
+        <div class="lg:overflow-x-auto">
+            {{-- Sur téléphone et tablette, chaque employé devient une carte : identité et statut, e-mail, fonction et action. --}}
+            <table class="w-full text-left lg:divide-y lg:[&_td]:px-3 lg:[&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2">
+                <thead class="hidden lg:table-header-group"><tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th>Fonction</th><th>Statut</th><th>Action</th></tr></thead>
+                <tbody class="block divide-y divide-op-line lg:table-row-group">
                 @forelse ($pressing->employes as $employe)
-                    <tr>
-                        <td>{{ $employe->utilisateur?->nom }}</td>
-                        <td>{{ $employe->utilisateur?->prenom }}</td>
-                        <td>{{ $employe->utilisateur?->email }}</td>
-                        <td>{{ $employe->fonction }}</td>
-                        <td>{{ $employe->actif ? 'Actif' : 'Inactif' }}</td>
-                        <td>
+                    <tr class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-0.5 py-3 lg:table-row lg:py-0">
+                        <td class="font-semibold lg:font-normal"><span class="lg:hidden">{{ $employe->utilisateur?->prenom }} </span>{{ $employe->utilisateur?->nom }}</td>
+                        <td class="hidden lg:table-cell">{{ $employe->utilisateur?->prenom }}</td>
+                        <td class="order-3 col-span-2 break-all text-sm text-op-muted lg:order-none lg:col-span-1 lg:break-normal lg:text-base lg:text-op-ink">{{ $employe->utilisateur?->email }}</td>
+                        <td class="order-4 text-sm text-op-muted lg:order-none lg:text-base lg:text-op-ink">{{ $employe->fonction }}</td>
+                        <td class="order-2 justify-self-end lg:order-none lg:justify-self-auto">{{ $employe->actif ? 'Actif' : 'Inactif' }}</td>
+                        <td class="order-5 justify-self-end lg:order-none lg:justify-self-auto">
                             @if ($employe->actif)
                                 <form method="POST" action="{{ route('admin.pressings.employes.desactiver', [$pressing->idPressing, $employe->idEmploye]) }}">
                                     @csrf
@@ -120,7 +121,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6">Aucun employé enregistré.</td></tr>
+                    <tr class="block lg:table-row"><td colspan="6" class="block py-3 lg:table-cell">Aucun employé enregistré.</td></tr>
                 @endforelse
                 </tbody>
             </table>
